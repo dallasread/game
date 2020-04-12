@@ -1,0 +1,25 @@
+.toolbar {
+  background: #fff;
+  position: fixed;
+  top: $top-bar-height;
+  right: 0;
+  bottom: 0;
+  border-left: 1px solid $medium;
+  line-height: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  li {
+    margin: $padding / 2;
+  }
+
+  a {
+    display: block;
+    border: 1px solid $medium;
+    height: $block-size;
+    width: $block-size;
+    cursor: move;
+    overflow: hidden;
+    font-size: 70%;
+  }
+}

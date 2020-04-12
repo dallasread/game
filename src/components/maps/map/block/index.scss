@@ -1,0 +1,19 @@
+.block-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-left: -$block-size / 2;
+  margin-top: -$block-size / 2;
+}
+
+.block {
+  text-align: center;
+  overflow: hidden;
+  height: $block-size;
+  width: $block-size;
+  background: rgba(0, 0, 0, 0.1);
+
+  &.start {
+    background: none;
+  }
+}

@@ -1,0 +1,17 @@
+.me {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-left: (-$block-size / 2) + 5;
+  margin-top: (-$block-size / 2) + 5;
+  border: 3px solid blue;
+  height: $block-size - 10;
+  width: $block-size - 10;
+  border-radius: 50%;
+  color: blue;
+  text-align: center;
+
+  .name {
+    font-size: 70%;
+  }
+}
