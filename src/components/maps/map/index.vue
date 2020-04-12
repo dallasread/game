@@ -60,6 +60,8 @@ export default {
       if (_.app.map.blocks.indexOf(block) === -1) {
         _.app.map.blocks.push(block);
       }
+
+      _.app.save();
     }
   }
 };

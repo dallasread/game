@@ -29,7 +29,9 @@ export default {
       if (_.block.type === 'person' && _.block.conversation) {
         _.app.notify(`${_.block.name}: ${_.block.conversation[0].body}`);
       } else if (_.block.type === 'item' && !_.block.hide) {
+        // TODO: Hide should be on user profile
         _.block.hide = true;
+        _.app.save();
         _.app.notify(`You collected a ${_.block.name}.`);
       } else if (_.block.type === 'portal') {
         _.app.notify(`You found a portal to ${_.block.name}.`);
