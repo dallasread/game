@@ -43,7 +43,7 @@ export default {
       }, {
         type: 'terrain',
         name: 'Rock',
-        icon: '~^~',
+        icon: '^^^',
         boundary: true
       }, {
         type: 'animal',

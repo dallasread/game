@@ -18,6 +18,7 @@ export default {
     type: 'person',
     position: [2, 2],
     name: 'Bob',
+    boundary: true,
     actions: ['talk', 'fight', 'share', 'read'],
     conversation: [{
       body: 'Hi there!'
@@ -46,6 +47,7 @@ export default {
     type: 'person',
     position: [7, 2],
     name: 'Sonia',
+    boundary: true,
     actions: ['talk', 'fight', 'share', 'read'],
     conversation: [{
       body: 'How are you doing?'
