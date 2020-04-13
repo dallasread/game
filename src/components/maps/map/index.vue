@@ -14,6 +14,8 @@
 import Me from '../me/index.vue';
 import Block from './block/index.vue';
 
+var BLOCK_SIZE = 70;
+
 export default {
   components: {
     Block,
@@ -50,9 +52,9 @@ export default {
         topBarHeight = document.getElementsByClassName('header')[0].scrollHeight,
         toolBarWidth = document.getElementsByClassName('toolbar')[0].scrollWidth,
         x0 = (window.innerWidth / 2) - toolBarWidth,
-        x = _.app.me.position[0] + Math.floor((event.clientX - x0) / 70) - 1,
+        x = _.app.me.position[0] + Math.floor((event.clientX + (BLOCK_SIZE / 2) - x0) / BLOCK_SIZE) - 1,
         y0 = (window.innerHeight / 2) - topBarHeight,
-        y = _.app.me.position[1] - Math.floor((event.clientY - y0) / 70) + 1;
+        y = _.app.me.position[1] - Math.floor((event.clientY + (BLOCK_SIZE / 2) - y0) / BLOCK_SIZE) + 1;
 
       block.id = block.id || Math.random();
       block.position = [x, y];
