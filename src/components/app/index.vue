@@ -13,11 +13,12 @@
 </style>
 
 <script>
+import Vue from 'vue';
 import sample from '@/components/maps/sample';
 import Notifier from './notifier/index.vue';
 import Header from '../header/index.vue';
 
-var NOTIFIER, firebase;
+var NOTIFIER;
 
 export default {
   components: {
@@ -25,7 +26,7 @@ export default {
     Notifier
   },
   data() {
-    firebase = firebase || window.firebase.initializeApp({
+    var firebase = window.firebase.initializeApp({
       apiKey: 'AIzaSyDl1KwjZzNt-hLAhRNb8xw2w0C7PvKDVaU',
       authDomain: 'game-ac252.firebaseapp.com',
       databaseURL: 'https://game-ac252.firebaseio.com',
@@ -40,7 +41,9 @@ export default {
 
     return {
       map: {},
-      me: {},
+      me: {
+        position: [0, 0]
+      },
       notifier: {},
       user: {},
       firebase: firebase,
@@ -51,8 +54,9 @@ export default {
   mounted() {
     var _ = this;
 
-    _.firebase.auth().setPersistence(window.firebase.auth.Auth.Persistence.SESSION).then(function(){
-      return _.firebase.auth().signInAnonymously().then(function() {
+    _.firebase.auth().setPersistence(window.firebase.auth.Auth.Persistence.LOCAL).then(function(){
+      return _.firebase.auth().signInAnonymously().then(function(data) {
+        _.userId = data.user.uid;
         _.goToMap('readton', sample);
       });
     }).catch(function(error) {
@@ -84,29 +88,36 @@ export default {
     },
     save() {
       var _ = this;
-      _.mapRef.update(_.map).catch(function() {
-        _.mapRef.set(_.map);
-      });
+
+      _.mapRef.set(_.map);
     },
     goToMap(id, data) {
-      var _ = this,
-        userId = firebase.auth().currentUser.uid;
+      var _ = this;
 
       _.mapRef = _.store.collection('maps').doc(id);
 
-      _.mapRef.onSnapshot(function(doc) {
+      _.mapRef.get().then(function(doc) {
         var map = doc.data();
 
-        if (!map) {
-          _.map = data;
-          return _.save();
-        }
-
-        _.map = map;
-        _.map.people = _.map.people || {};
-        _.me = _.map.people[userId] = _.map.people[userId] || { position: [0, 0] };
+        _.map = map || data;
+        _.resetPosition();
         _.isLoading = false;
+        _.save();
+
+        _.mapRef.onSnapshot(function(doc) {
+          Vue.config.optionMergeStrategies.computed(_.map, doc.data());
+        });
       });
+    },
+    resetPosition() {
+      var _ = this,
+        start = _.map.blocks.find(function(block) {
+          return block.type === 'start';
+        });
+
+      _.map.people = _.map.people || {};
+      _.me.position = _.map.people[_.userId] ? _.map.people[_.userId].position : (start ? start.position : [0, 0]);
+      _.map.people[_.userId] = _.me;
     }
   }
 };

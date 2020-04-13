@@ -36,7 +36,7 @@ export default {
         _.app.goToMap(_.block.portal, {
           title: _.block.name,
           blocks: [],
-          people: []
+          people: {}
         });
         _.app.notify(`You found a portal to ${_.block.name}.`);
       } else if (_.block.type === 'animal') {
