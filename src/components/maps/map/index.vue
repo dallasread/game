@@ -1,7 +1,7 @@
 <template>
   <div class="map" @drop="drop" ondragover="event.preventDefault()">
-    <Me />
     <Block v-for="block in map.blocks" :key="'block-' + block.id" :app="app" :block="block" />
+    <Me />
   </div>
 </template>
 
@@ -27,16 +27,16 @@ export default {
       var code = e.which || e.keyCode || 0;
 
       if (code === 38) {
-        _.app.move(_.app.position[0], _.app.position[1] + 1);
+        _.app.move(_.app.me.position[0], _.app.me.position[1] + 1);
         _.app.notify();
       } else if (code === 39) {
-        _.app.move(_.app.position[0] + 1, _.app.position[1]);
+        _.app.move(_.app.me.position[0] + 1, _.app.me.position[1]);
         _.app.notify();
       } else if (code === 40) {
-        _.app.move(_.app.position[0], _.app.position[1] - 1);
+        _.app.move(_.app.me.position[0], _.app.me.position[1] - 1);
         _.app.notify();
       } else if (code === 37) {
-        _.app.move(_.app.position[0] - 1, _.app.position[1]);
+        _.app.move(_.app.me.position[0] - 1, _.app.me.position[1]);
         _.app.notify();
       }
     });
@@ -50,9 +50,9 @@ export default {
         topBarHeight = document.getElementsByClassName('header')[0].scrollHeight,
         toolBarWidth = document.getElementsByClassName('toolbar')[0].scrollWidth,
         x0 = (window.innerWidth / 2) - toolBarWidth,
-        x = _.app.position[0] + Math.floor((event.clientX - x0) / 50) - 1,
+        x = _.app.me.position[0] + Math.floor((event.clientX - x0) / 70) - 1,
         y0 = (window.innerHeight / 2) - topBarHeight,
-        y = _.app.position[1] - Math.floor((event.clientY - y0) / 50) + 1;
+        y = _.app.me.position[1] - Math.floor((event.clientY - y0) / 70) + 1;
 
       block.id = block.id || Math.random();
       block.position = [x, y];

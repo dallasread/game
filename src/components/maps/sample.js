@@ -9,6 +9,7 @@ export default {
     id: Math.random(),
     hide: false,
     type: 'portal',
+    portal: 'poketown',
     name: 'Poketown',
     position: [0, 1],
     target: 345
@@ -38,6 +39,7 @@ export default {
     id: Math.random(),
     hide: false,
     type: 'portal',
+    portal: 'jungle',
     name: 'The Jungle',
     position: [-6, -5],
     target: 345
@@ -75,5 +77,6 @@ export default {
     hide: false,
     type: 'terrain',
     position: [10, 4]
-  }]
+  }],
+  people: {}
 };

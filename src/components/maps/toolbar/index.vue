@@ -36,7 +36,8 @@ export default {
         }]
       }, {
         type: 'portal',
-        name: 'Swindon'
+        name: 'Swindon',
+        portal: 'swindon'
       }, {
         type: 'terrain',
         name: 'Grass'

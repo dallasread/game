@@ -17,7 +17,7 @@ import sample from '@/components/maps/sample';
 import Notifier from './notifier/index.vue';
 import Header from '../header/index.vue';
 
-var NOTIFIER;
+var NOTIFIER, firebase;
 
 export default {
   components: {
@@ -25,7 +25,7 @@ export default {
     Notifier
   },
   data() {
-    var firebase = window.firebase.initializeApp({
+    firebase = firebase || window.firebase.initializeApp({
       apiKey: 'AIzaSyDl1KwjZzNt-hLAhRNb8xw2w0C7PvKDVaU',
       authDomain: 'game-ac252.firebaseapp.com',
       databaseURL: 'https://game-ac252.firebaseio.com',
@@ -40,7 +40,7 @@ export default {
 
     return {
       map: {},
-      position: [0, 0],
+      me: {},
       notifier: {},
       user: {},
       firebase: firebase,
@@ -48,25 +48,12 @@ export default {
       isLoading: true
     };
   },
-  beforeMount() {
+  mounted() {
     var _ = this;
 
     _.firebase.auth().setPersistence(window.firebase.auth.Auth.Persistence.SESSION).then(function(){
       return _.firebase.auth().signInAnonymously().then(function() {
-        _.mapRef = _.store.collection('maps').doc('sample');
-
-        _.mapRef.onSnapshot(function(doc) {
-          var map = doc.data();
-
-          if (!map) {
-            _.map = sample;
-            return _.save();
-          }
-
-          _.map = doc.data();
-        });
-
-        _.isLoading = false;
+        _.goToMap('readton', sample);
       });
     }).catch(function(error) {
       alert(error.message);
@@ -75,7 +62,8 @@ export default {
   methods: {
     move(x, y) {
       var _ = this;
-      _.position = [x, y];
+      _.me.position = [x, y];
+      _.save();
     },
     notify(str) {
       var _ = this;
@@ -96,7 +84,29 @@ export default {
     },
     save() {
       var _ = this;
-      _.mapRef.update(_.map);
+      _.mapRef.update(_.map).catch(function() {
+        _.mapRef.set(_.map);
+      });
+    },
+    goToMap(id, data) {
+      var _ = this,
+        userId = firebase.auth().currentUser.uid;
+
+      _.mapRef = _.store.collection('maps').doc(id);
+
+      _.mapRef.onSnapshot(function(doc) {
+        var map = doc.data();
+
+        if (!map) {
+          _.map = data;
+          return _.save();
+        }
+
+        _.map = map;
+        _.map.people = _.map.people || {};
+        _.me = _.map.people[userId] = _.map.people[userId] || { position: [0, 0] };
+        _.isLoading = false;
+      });
     }
   }
 };
