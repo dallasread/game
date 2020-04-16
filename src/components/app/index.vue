@@ -1,8 +1,8 @@
 <template>
   <div id="app">
     <Notifier :app="app" />
+    <RouterView :app="app" />
     <Header title="Loading..." v-if="isLoading" />
-    <RouterView v-else :app="app" />
   </div>
 </template>
 
@@ -13,8 +13,8 @@
 </style>
 
 <script>
-import Vue from 'vue';
-import sample from '@/components/maps/sample';
+// import Vue from 'vue';
+import { stateMerge } from 'vue-object-merge';
 import Notifier from './notifier/index.vue';
 import Header from '../header/index.vue';
 
@@ -26,7 +26,7 @@ export default {
     Notifier
   },
   data() {
-    var firebase = window.firebase.initializeApp({
+    window.fb = window.fb || window.firebase.initializeApp({
       apiKey: 'AIzaSyDl1KwjZzNt-hLAhRNb8xw2w0C7PvKDVaU',
       authDomain: 'game-ac252.firebaseapp.com',
       databaseURL: 'https://game-ac252.firebaseio.com',
@@ -36,19 +36,19 @@ export default {
       appId: '1:875866009004:web:665ae93d413b2fe2aade09'
     });
 
+    window.store = window.store || window.fb.database();
+
     window.app = this;
     this.app = this;
 
     return {
       map: {},
-      me: {
-        position: [0, 0]
-      },
+      me: {},
       notifier: {},
       user: {},
-      firebase: firebase,
-      store: firebase.firestore(),
-      isLoading: true
+      firebase: window.fb,
+      store: window.store,
+      isLoading: false
     };
   },
   mounted() {
@@ -57,7 +57,10 @@ export default {
     _.firebase.auth().setPersistence(window.firebase.auth.Auth.Persistence.LOCAL).then(function(){
       return _.firebase.auth().signInAnonymously().then(function(data) {
         _.userId = data.user.uid;
-        _.goToMap('readton', sample);
+
+        if (_.$router.currentRoute.path.indexOf('/maps/readton') === -1) {
+          _.$router.push('/maps/readton');
+        }
       });
     }).catch(function(error) {
       alert(error.message);
@@ -66,8 +69,9 @@ export default {
   methods: {
     move(x, y) {
       var _ = this;
-      _.me.position = [x, y];
-      _.save();
+      _.me.oldPosition = { x: _.me.position.x, y: _.me.position.y };
+      _.me.position = { x: x, y: y };
+      _.store.ref(`${_.mapPath}/blocks/${_.userId}`).set(_.me);
     },
     notify(str) {
       var _ = this;
@@ -91,33 +95,54 @@ export default {
 
       _.mapRef.set(_.map);
     },
-    goToMap(id, data) {
+    setMap(id, data) {
       var _ = this;
 
-      _.mapRef = _.store.collection('maps').doc(id);
+      if (_.mapRef) {
+        // _.store.ref(`${_.mapPath}/blocks/${_.userId}.hide`).set(true);
+        _.mapRef.off('value', _.updateMap);
+      }
 
-      _.mapRef.get().then(function(doc) {
-        var map = doc.data();
+      _.isLoading = true;
+      _.mapId = id;
+      _.mapPath = `maps/${id}`;
+      _.mapRef = _.store.ref(_.mapPath);
+
+      _.mapRef.once('value').then(function(snapshot) {
+        var map = snapshot.val();
 
         _.map = map || data;
         _.resetPosition();
         _.isLoading = false;
         _.save();
 
-        _.mapRef.onSnapshot(function(doc) {
-          Vue.config.optionMergeStrategies.computed(_.map, doc.data());
-        });
+        _.mapRef.on('value', _.updateMap(_));
       });
+    },
+    updateMap(_) {
+      return function _updateMap(snapshot) {
+        stateMerge(_.map, snapshot.val());
+        // Vue.set(_, 'map', _.map);
+      };
     },
     resetPosition() {
       var _ = this,
-        start = _.map.blocks.find(function(block) {
+        start = _.app.find(_.map.blocks, function(block) {
           return block.type === 'start';
         });
 
-      _.map.people = _.map.people || {};
-      _.me.position = _.map.people[_.userId] ? _.map.people[_.userId].position : (start ? start.position : [0, 0]);
-      _.map.people[_.userId] = _.me;
+      _.map.blocks[_.userId] = _.me = _.map.blocks[_.userId] || {};
+      _.me.type = 'person';
+      _.me.hide = false;
+      _.me.boundary = true;
+      _.me.position = _.me.position || (start ? start.position : { x: 0, y: 0 });
+    },
+    find(items, func) {
+      for (var key in items) {
+        if (func(items[key])) {
+          return items[key];
+        }
+      }
     }
   }
 };

@@ -6,6 +6,7 @@
 </template>
 
 <script>
+import sample from '@/components/maps/sample';
 import Header from '@/components/header/index.vue';
 import Map from '@/components/maps/map/index.vue';
 
@@ -14,6 +15,10 @@ export default {
   components: {
     Header,
     Map
+  },
+  beforeMount() {
+    var _ = this;
+    _.app.setMap('readton', sample);
   }
 };
 </script>

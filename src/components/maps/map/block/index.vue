@@ -1,9 +1,13 @@
 <template>
-  <div class="block-wrapper" v-if="!block.hide">
-    <div :class="'block ' + block.type" draggable @dragstart="dragStart" @contextmenu="remove" :style="style">
-      {{block.icon || icon}}
+    <div v-if="!block.hide" :class="'block ' + block.type" draggable @dragstart="dragStart" @contextmenu="remove" :style="style">
+      <template v-if="block.type === 'person'">
+        ^-^
+        <span class="name">{{block === app.me ? 'Me' : block.name}}</span>
+      </template>
+      <template v-else>
+        {{block.icon || icon}}
+      </template>
     </div>
-  </div>
 </template>
 
  <style lang="sass">
@@ -15,14 +19,20 @@
 export default {
   props: ['app', 'block'],
   watch: {
-    'app.me.position'(value, oldValue) {
+    'app.me.position'() {
       var _ = this;
 
-      if (_.block.boundary && _.block.position.toString() === value.toString()) {
-        _.app.me.position = oldValue;
+      if (_.block === _.app.me) {
+        return;
       }
 
-      if (_.block.position.toString() !== value.toString()) {
+      var same = JSON.stringify(_.block.position) === JSON.stringify(_.app.me.position);
+
+      if (_.block.boundary && same) {
+        _.app.me.position = _.app.me.oldPosition;
+      }
+
+      if (!same) {
         return;
       }
 
@@ -33,12 +43,15 @@ export default {
         // _.block.hide = true;
         _.app.notify(`You collected a ${_.block.name}.`);
       } else if (_.block.type === 'portal') {
-        _.app.goToMap(_.block.portal, {
-          title: _.block.name,
-          blocks: [],
-          people: {}
-        });
-        _.app.notify(`You found a portal to ${_.block.name}.`);
+        if (_.app.mapId === _.block.portal) {
+          _.app.notify(`You are already in ${_.block.name}.`);
+        } else {
+          _.app.setMap(_.block.portal, {
+            title: _.block.name,
+            blocks: {}
+          });
+          _.app.notify(`You found a portal to ${_.block.name}.`);
+        }
       } else if (_.block.type === 'animal') {
         _.app.notify(`${_.block.name}: ${_.block.conversation[0].body}`);
       }
@@ -65,11 +78,15 @@ export default {
       return _.block.type;
     },
     style() {
-      var _ = this,
-        x = (_.block.position[0] - _.app.me.position[0]) * 70,
-        y = (_.block.position[1] - _.app.me.position[1]) * -70;
+      if (this.app.me === this.block) {
+        return '';
+      }
 
-      return `margin-left: ${x}px; margin-top: ${y}px`;
+      var _ = this,
+        x = ((_.block.position.x - _.app.me.position.x) * 70),
+        y = ((_.block.position.y - _.app.me.position.y) * -70);
+
+      return `left: calc(50% + ${x}px); top: calc(50% + ${y}px)`;
     }
   },
   methods: {
@@ -82,7 +99,13 @@ export default {
 
       var _ = this;
 
-      _.app.map.blocks.splice(_.app.map.blocks.indexOf(_.block), 1);
+      for (var key in _.app.map.blocks) {
+        if (_.app.map.blocks[key] === _.block) {
+          delete _.app.map.blocks[key];
+          _.app.save();
+          return;
+        }
+      }
     }
   }
 };
