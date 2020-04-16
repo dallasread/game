@@ -13,7 +13,7 @@
 </style>
 
 <script>
-// import Vue from 'vue';
+import Vue from 'vue';
 import { stateMerge } from 'vue-object-merge';
 import Notifier from './notifier/index.vue';
 import Header from '../header/index.vue';
@@ -129,13 +129,16 @@ export default {
       var _ = this,
         start = _.app.find(_.map.blocks, function(block) {
           return block.type === 'start';
-        });
+        }), me;
 
-      _.map.blocks[_.userId] = _.me = _.map.blocks[_.userId] || {};
-      _.me.type = 'person';
-      _.me.hide = false;
-      _.me.boundary = true;
-      _.me.position = _.me.position || (start ? start.position : { x: 0, y: 0 });
+      _.map.blocks[_.userId] = me = _.map.blocks[_.userId] || {};
+
+      me.type = 'person';
+      me.hide = false;
+      me.boundary = true;
+      me.position = me.position || (start ? start.position : { x: 0, y: 0 });
+
+      Vue.set(_, 'me', me);
     },
     find(items, func) {
       for (var key in items) {

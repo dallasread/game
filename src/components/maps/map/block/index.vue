@@ -1,10 +1,14 @@
 <template>
-    <div v-if="!block.hide" :class="'block ' + block.type" draggable @dragstart="dragStart" @contextmenu="remove" :style="style">
+    <div v-if="!block.hide" :class="'block ' + block.type" draggable @dragstart="dragStart" @contextmenu="remove" @click="click" :style="style">
       <template v-if="block.type === 'person'">
         ^-^
         <span class="name">{{block === app.me ? 'Me' : block.name}}</span>
       </template>
-      <template v-else>
+      <template v-if="block.type === 'portal'">
+        [ ]
+        <span class="name">{{block.name}}</span>
+      </template>
+      <template v-if="block.icon || icon">
         {{block.icon || icon}}
       </template>
     </div>
@@ -16,6 +20,7 @@
  </style>
 
 <script>
+import Vue from 'vue';
 export default {
   props: ['app', 'block'],
   watch: {
@@ -63,19 +68,13 @@ export default {
 
       if (_.block.type == 'item') {
         return '()';
-      } else if (_.block.type == 'portal') {
-        return '[ ]';
       } else if (_.block.type == 'terrain') {
         return '|||';
       } else if (_.block.type == 'item') {
         return '\\()/';
-      } else if (_.block.type == 'person') {
-        return '-_-';
-      } else if (_.block.type == 'start') {
-        return '';
       }
 
-      return _.block.type;
+      return '';
     },
     style() {
       if (this.app.me === this.block) {
@@ -94,6 +93,21 @@ export default {
       var _ = this;
       window.dragBlock = _.block;
     },
+    click() {
+      var _ = this,
+          name = prompt('What is the name of this thing?');
+
+      if (name) {
+        Vue.set(_.block, 'name', name);
+      }
+
+      if (_.block.type === 'portal') {
+        var portal = prompt('Where does it go?');
+        Vue.set(_.block, 'portal', portal);
+      }
+
+      _.app.save();
+    },
     remove(event) {
       event.preventDefault();
 
@@ -102,7 +116,8 @@ export default {
       for (var key in _.app.map.blocks) {
         if (_.app.map.blocks[key] === _.block) {
           delete _.app.map.blocks[key];
-          _.app.save();
+          _.app.map.blocks[key] = undefined;
+          _.app.store.ref(`maps/${_.app.mapId}/blocks/${key}`).remove();
           return;
         }
       }

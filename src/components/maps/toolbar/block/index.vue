@@ -1,7 +1,7 @@
 <template>
   <li>
     <a href="#" draggable @dragstart="dragStart">
-      <span>{{block.name}}</span>
+      <span>{{block.type}}</span>
     </a>
   </li>
 </template>

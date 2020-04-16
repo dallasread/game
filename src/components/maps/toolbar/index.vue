@@ -26,7 +26,7 @@ export default {
     return {
       blocks: [{
         type: 'item',
-        name: 'Easter Egg'
+        name: 'Item'
       }, {
         type: 'person',
         name: 'Person #1',
