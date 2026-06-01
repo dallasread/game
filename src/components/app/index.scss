@@ -1,3 +1,5 @@
+@use './variables.scss' as *;
+
 body {
     font-family: Monace, Courier Sans, monospace;
     font-size: $padding * 1.2;

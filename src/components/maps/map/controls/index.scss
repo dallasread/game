@@ -1,3 +1,6 @@
+@use 'sass:math';
+@use '../../../app/variables.scss' as *;
+
 .controls {
   // position: relative;
   // right: 0;
@@ -13,8 +16,8 @@
 
   .dpad {
     position: fixed;
-    bottom: $block-size / 3;
-    left: $block-size / 3;
+    bottom: math.div($block-size, 3);
+    left: math.div($block-size, 3);
     width: $block-size * 1.75;
     height: $block-size * 1.75;
     border-radius: 50%;
@@ -24,8 +27,8 @@
 
   .a {
     position: fixed;
-    bottom: $block-size / 3;
-    right: $block-size / 3;
+    bottom: math.div($block-size, 3);
+    right: math.div($block-size, 3);
     width: $block-size;
     height: $block-size;
     border-radius: 50%;

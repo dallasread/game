@@ -1,3 +1,5 @@
+@use '../variables.scss' as *;
+
 .notifier {
   position: fixed;
   top: $top-bar-height;

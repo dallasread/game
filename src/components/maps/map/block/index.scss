@@ -1,9 +1,12 @@
+@use 'sass:math';
+@use '../../../app/variables.scss' as *;
+
 .block {
   position: absolute;
   top: 50%;
   left: 50%;
-  margin-left: -$block-size / 2;
-  margin-top: -$block-size / 2;
+  margin-left: math.div(-$block-size, 2);
+  margin-top: math.div(-$block-size, 2);
   text-align: center;
   overflow: hidden;
   height: $block-size;

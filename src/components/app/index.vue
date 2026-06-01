@@ -7,9 +7,8 @@
 </template>
 
 <style lang="sass">
-@import './variables.scss'
-@import './reset.scss'
-@import './index.scss'
+@use './reset.scss'
+@use './index.scss'
 </style>
 
 <script>
