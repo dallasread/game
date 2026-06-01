@@ -27,13 +27,13 @@ export default {
   },
   data() {
     window.fb = window.fb || window.firebase.initializeApp({
-      apiKey: 'AIzaSyDl1KwjZzNt-hLAhRNb8xw2w0C7PvKDVaU',
-      authDomain: 'game-ac252.firebaseapp.com',
-      databaseURL: 'https://game-ac252.firebaseio.com',
-      projectId: 'game-ac252',
-      storageBucket: 'game-ac252.appspot.com',
-      messagingSenderId: '875866009004',
-      appId: '1:875866009004:web:665ae93d413b2fe2aade09'
+      apiKey: process.env.VUE_APP_FIREBASE_API_KEY,
+      authDomain: process.env.VUE_APP_FIREBASE_AUTH_DOMAIN,
+      databaseURL: process.env.VUE_APP_FIREBASE_DATABASE_URL,
+      projectId: process.env.VUE_APP_FIREBASE_PROJECT_ID,
+      storageBucket: process.env.VUE_APP_FIREBASE_STORAGE_BUCKET,
+      messagingSenderId: process.env.VUE_APP_FIREBASE_MESSAGING_SENDER_ID,
+      appId: process.env.VUE_APP_FIREBASE_APP_ID
     });
 
     window.store = window.store || window.fb.database();
