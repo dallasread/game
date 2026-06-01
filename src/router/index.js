@@ -1,12 +1,9 @@
-import Vue from 'vue';
-import VueRouter from 'vue-router';
+import { createRouter, createWebHashHistory } from 'vue-router';
 import Home from '@/components/home/index.vue';
 import MapsShow from '@/components/maps/show/index.vue';
 import MapsEdit from '@/components/maps/edit/index.vue';
 
-Vue.use(VueRouter);
-
-  const routes = [
+const routes = [
   {
     path: '/',
     name: 'Home',
@@ -24,7 +21,10 @@ Vue.use(VueRouter);
   }
 ];
 
-const router = new VueRouter({
+// Hash history keeps GitHub Pages working without a server-side SPA fallback;
+// BASE_URL tracks vite's `base` (/game/ in production, / in dev).
+const router = createRouter({
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   routes
 });
 

@@ -1,6 +1,6 @@
-import Vue from 'vue'
+import { createApp } from 'vue'
+import { registerSW } from 'virtual:pwa-register'
 import App from './components/app/index.vue'
-// import './registerServiceWorker'
 import router from './router'
 import firebase from './firebase-stub.mjs'
 
@@ -8,9 +8,6 @@ import firebase from './firebase-stub.mjs'
 // surface so the app runs with no server. Set before App's data() runs.
 window.firebase = window.firebase || firebase
 
-Vue.config.productionTip = false
+registerSW({ immediate: true })
 
-new Vue({
-  router,
-  render: h => h(App)
-}).$mount('#app')
+createApp(App).use(router).mount('#app')

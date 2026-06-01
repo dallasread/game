@@ -11,7 +11,6 @@
  </style>
 
 <script>
-import Vue from 'vue';
 import Block from './block/index.vue';
 import Controls from './controls/index.vue';
 
@@ -62,7 +61,7 @@ export default {
       block.position = { x: x, y: y };
 
       if (isNew) {
-        Vue.set(_.app.map.blocks, Date.now(), block);
+        _.app.map.blocks[Date.now()] = block;
       }
 
       _.app.save();

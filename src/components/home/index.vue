@@ -4,7 +4,7 @@ export default {
     this.$router.push('/maps/starter');
   },
   render() {
-    return ''
+    return null
   }
 };
 </script>

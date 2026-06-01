@@ -20,7 +20,6 @@
  </style>
 
 <script>
-import Vue from 'vue';
 export default {
   props: ['app', 'block'],
   watch: {
@@ -98,17 +97,17 @@ export default {
           name = prompt('What is the name of this thing?');
 
       if (name) {
-        Vue.set(_.block, 'name', name);
+        _.block.name = name;
       }
 
       if (_.block.type === 'portal') {
         var portal = prompt('Where does it go?');
-        Vue.set(_.block, 'portal', portal);
+        _.block.portal = portal;
       }
 
       if (_.block.type === 'person') {
         var icon = prompt('Which face?');
-        Vue.set(_.block, 'icon', icon);
+        _.block.icon = icon;
       }
 
       _.app.save();
@@ -120,7 +119,7 @@ export default {
 
       for (var key in _.app.map.blocks) {
         if (_.app.map.blocks[key] === _.block) {
-          Vue.delete(_.app.map.blocks, key);
+          delete _.app.map.blocks[key];
           _.app.store.ref(`maps/${_.app.mapId}/blocks/${key}`).remove();
           return;
         }

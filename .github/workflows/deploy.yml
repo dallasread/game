@@ -22,8 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          # webpack 4 needs --openssl-legacy-provider on OpenSSL 3 (set in the
-          # build script); the matching Node version is pinned in .tool-versions.
+          # Node version is pinned in .tool-versions (single source of truth).
           node-version-file: .tool-versions
       - run: yarn install --frozen-lockfile
       - run: yarn build

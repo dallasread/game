@@ -13,8 +13,7 @@
 </style>
 
 <script>
-import Vue from 'vue';
-import { stateMerge } from 'vue-object-merge';
+import { stateMerge } from '@/state-merge.mjs';
 import Notifier from './notifier/index.vue';
 import Header from '../header/index.vue';
 
@@ -27,13 +26,13 @@ export default {
   },
   data() {
     window.fb = window.fb || window.firebase.initializeApp({
-      apiKey: process.env.VUE_APP_FIREBASE_API_KEY,
-      authDomain: process.env.VUE_APP_FIREBASE_AUTH_DOMAIN,
-      databaseURL: process.env.VUE_APP_FIREBASE_DATABASE_URL,
-      projectId: process.env.VUE_APP_FIREBASE_PROJECT_ID,
-      storageBucket: process.env.VUE_APP_FIREBASE_STORAGE_BUCKET,
-      messagingSenderId: process.env.VUE_APP_FIREBASE_MESSAGING_SENDER_ID,
-      appId: process.env.VUE_APP_FIREBASE_APP_ID
+      apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+      authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+      databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+      projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+      storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+      messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+      appId: import.meta.env.VITE_FIREBASE_APP_ID
     });
 
     window.store = window.store || window.fb.database();
@@ -143,7 +142,7 @@ export default {
       me.boundary = true;
       me.position = me.position || (start ? start.position : { x: 0, y: 0 });
 
-      Vue.set(_, 'me', me);
+      _.me = me;
     },
     find(items, func) {
       for (var key in items) {
