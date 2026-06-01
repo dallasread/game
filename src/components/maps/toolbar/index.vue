@@ -11,8 +11,8 @@
 </template>
 
  <style lang="sass">
- @import '../../app/variables.scss';
- @import './index.scss';
+ @import '../../app/variables.scss'
+ @import './index.scss'
  </style>
 
 <script>
@@ -26,7 +26,7 @@ export default {
     return {
       blocks: [{
         type: 'item',
-        name: 'Item'
+        name: 'Egg'
       }, {
         type: 'person',
         name: 'Person #1',

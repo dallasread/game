@@ -7,9 +7,9 @@
 </template>
 
 <style lang="sass">
-@import './variables.scss';
-@import './reset.scss';
-@import './index.scss';
+@import './variables.scss'
+@import './reset.scss'
+@import './index.scss'
 </style>
 
 <script>
@@ -43,7 +43,12 @@ export default {
 
     return {
       map: {},
-      me: {},
+      me: {
+        position: {
+          x: 0,
+          y: 0
+        }
+      },
       notifier: {},
       user: {},
       firebase: window.fb,

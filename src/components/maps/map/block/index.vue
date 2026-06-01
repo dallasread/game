@@ -1,22 +1,22 @@
 <template>
     <div v-if="!block.hide" :class="'block ' + block.type" draggable @dragstart="dragStart" @contextmenu="remove" @click="click" :style="style">
       <template v-if="block.type === 'person'">
-        ^-^
+        {{block.icon || '^-^'}}
         <span class="name">{{block === app.me ? 'Me' : block.name}}</span>
       </template>
       <template v-if="block.type === 'portal'">
         [ ]
         <span class="name">{{block.name}}</span>
       </template>
-      <template v-if="block.icon || icon">
+      <template v-if="block.type !== 'person' && (block.icon || icon)">
         {{block.icon || icon}}
       </template>
     </div>
 </template>
 
  <style lang="sass">
- @import '../../../app/variables.scss';
- @import './index.scss';
+ @import '../../../app/variables.scss'
+ @import './index.scss'
  </style>
 
 <script>
@@ -106,6 +106,11 @@ export default {
         Vue.set(_.block, 'portal', portal);
       }
 
+      if (_.block.type === 'person') {
+        var icon = prompt('Which face?');
+        Vue.set(_.block, 'icon', icon);
+      }
+
       _.app.save();
     },
     remove(event) {
@@ -115,8 +120,7 @@ export default {
 
       for (var key in _.app.map.blocks) {
         if (_.app.map.blocks[key] === _.block) {
-          delete _.app.map.blocks[key];
-          _.app.map.blocks[key] = undefined;
+          Vue.delete(_.app.map.blocks, key);
           _.app.store.ref(`maps/${_.app.mapId}/blocks/${key}`).remove();
           return;
         }

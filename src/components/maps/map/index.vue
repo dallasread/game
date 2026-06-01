@@ -1,24 +1,27 @@
 <template>
   <div class="map" @drop="drop" ondragover="event.preventDefault()">
     <Block v-for="(block, key) in map.blocks" :key="app.mapId + '-block-' + key" :app="app" :block="block" />
+    <Controls :app="app" />
   </div>
 </template>
 
  <style lang="sass">
- @import '../../app/variables.scss';
- @import './index.scss';
+ @import '../../app/variables.scss'
+ @import './index.scss'
  </style>
 
 <script>
 import Vue from 'vue';
 import Block from './block/index.vue';
+import Controls from './controls/index.vue';
 
 var BLOCK_SIZE = 70,
   KEYDOWN_LISTENER;
 
 export default {
   components: {
-    Block
+    Block,
+    Controls
   },
   props: ['app', 'map'],
   mounted() {

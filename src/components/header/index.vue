@@ -5,8 +5,8 @@
 </template>
 
 <style lang="sass">
-@import '../app/variables.scss';
-@import './index.scss';
+@import '../app/variables.scss'
+@import './index.scss'
 </style>
 
 <script>

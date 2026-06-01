@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import App from './components/app/index.vue'
-import './registerServiceWorker'
+// import './registerServiceWorker'
 import router from './router'
 
 Vue.config.productionTip = false
