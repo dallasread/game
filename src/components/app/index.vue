@@ -13,6 +13,7 @@
 
 <script>
 import { stateMerge } from '@/state-merge.mjs';
+import { defaultRedirect } from './default-redirect.mjs';
 import Notifier from './notifier/index.vue';
 import Header from '../header/index.vue';
 
@@ -61,8 +62,9 @@ export default {
       return _.firebase.auth().signInAnonymously().then(function(data) {
         _.userId = data.user.uid;
 
-        if (_.$router.currentRoute.path.indexOf('/maps/readton') === -1) {
-          _.$router.push('/maps/readton');
+        var target = defaultRedirect(_.$route.path);
+        if (target) {
+          _.$router.push(target);
         }
       });
     }).catch(function(error) {
